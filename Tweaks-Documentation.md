@@ -25,13 +25,11 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
 * **HideTOC** (Default: `[]`) - Hides table of contents entries that match the specified patterns. Patterns can use an * to match any number of characters and a ? to match any single character. The pattern must match the whole entry and is case-insensitive. Patterns must be comma separated. Example:
 ```json
 {
-    ...
     "HideTOC": [
         "Probing",
         "Hexi*",
         "*Translated*"
     ]
-    ...
 }
 ```
 * **Mode** (Default: `"Normal"`) - Sets the mode for the next bomb. Acceptable values are "Normal", "Time" and "Zen". The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) mod allows you to change the current mode. See the [Modes](#Modes) section below.
@@ -61,24 +59,20 @@ An [editor](https://ktane.timwi.de/More/Mode%20Settings%20Editor.html) has been 
 * **ComponentValues** (Default: `{}`) - The point value for each module specified by its module ID.
 ```json
 {
-    ...
     "ComponentValues": {
         "MemoryV2": 5.0,
         "HexiEvilFMN": 7.0,
         "SkewedSlotsModule": 10.0,
         "CheapCheckoutModule": 12.0
     }
-    ...
 }
 ```
 * **TotalModulesMultiplier** (Default: `{}`) - The bonus points awarded for solving a module. This value is multiplied by the number of modules on the bomb. This feature is especially suitable for modules like Forget Me Not or Souvenir.
 ```json
 {
-    ...
     "TotalModulesMultiplier": {
         "MemoryV2": 0.5,
         "HexiEvilFMN": 1.5
     }
-    ...
 }
 ```
