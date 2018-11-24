@@ -22,7 +22,7 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
 * **FixFER** (Default: `false`) - Changes the URL that is queried by Foreign Exchange Rates since the old one is no longer operational. See the module’s [manual](https://ktane.timwi.de/HTML/Foreign%20Exchange%20Rates.html) for the new URL.
 * **BombHUD** (Default: `false`) - Adds a HUD in the top right corner showing information about the currently selected bomb.
 * **ShowEdgework** (Default: false) - Adds a HUD to the top of the screen showing the edgework for the currently selected bomb.
-* **HideTOC** (Default: `[]`) - Hides table of contents entries that match the specified patterns. Patterns can use an * to match any number of characters and a ? to match any single character. The pattern must match the whole entry and is case-insensitive. Patterns must be comma separated. Example:
+* **HideTOC** (Default: `[]`) - Hides [table of contents entries](https://i.imgur.com/pN0WfJw.gif) that match the specified patterns. Patterns can use an * to match any number of characters and a ? to match any single character. The pattern must match the whole entry and is case-insensitive. Patterns must be comma separated. Example:
 ```json
 "HideTOC": [
     "Probing",
