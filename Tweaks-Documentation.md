@@ -41,6 +41,10 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
 # Mode Settings
 The settings for all the modes are found in a file called "ModeSettings" in your "Modsettings" folder.
 An [editor](https://ktane.timwi.de/More/Mode%20Settings%20Editor.html) has been created so you can modify this file easily. It contains the following settings:
+* **ZenModeTimePenalty** (Default: `0`) - The base amount of minutes to be penalized for getting a strike.
+* **ZenModeTimePenaltyIncrease** (Default: `0`) - The number of minutes to add to the penalty each time you get a strike after the first.
+* **ZenModeTimerSpeedUp** (Default: `0.25`) - The rate the timer speeds up when you get a strike. For example, if this value is 0.25 then the timer speeds up to 1.25x for the first strike, 1.5x for the second, etc.
+* **ZenModeTimerMaxSpeed** (Default: `2`) - The maximum rate the timer can be set to. For example, 2 is twice as fast as the normal timer.
 * **TimeModeStartingTime** (Default: `5`) - The number of minutes on the timer when you start a bomb.
 * **TimeModeStartingMultiplier** (Default: `9`) - The initial multiplier.
 * **TimeModeMaxMultiplier** (Default: `10`) - The highest the multiplier can go.
@@ -50,10 +54,6 @@ An [editor](https://ktane.timwi.de/More/Mode%20Settings%20Editor.html) has been 
 * **TimeModeTimerStrikePenalty** (Default: `0.25`) - Percent of the time subtracted when you get a strike.
 * **TimeModeMinimumTimeLost** (Default: `15`) - Lowest amount of time that you can lose when you get a strike.
 * **TimeModeMinimumTimeGained** (Default: `20`) - Lowest amount of time you can gain when you solve a module.
-* **ZenModeTimePenalty** (Default: `0`) - The base amount of minutes to be penalized for getting a strike.
-* **ZenModeTimePenaltyIncrease** (Default: `0`) - The number of minutes to add to the penalty each time you get a strike after the first.
-* **ZenModeTimerSpeedUp** (Default: `0.25`) - The rate the timer speeds up when you get a strike. For example, if this value is 0.25 then the timer speeds up to 1.25x for the first strike, 1.5x for the second, etc.
-* **ZenModeTimerMaxSpeed** (Default: `2`) - The maximum rate the timer can be set to. For example, 2 is twice as fast as the normal timer.
 * **ComponentValues** (Default: `{}`) - The point value for each module specified by its module ID.
 ```json
 "ComponentValues": {
