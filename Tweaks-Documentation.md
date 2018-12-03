@@ -54,7 +54,7 @@ An [editor](https://ktane.timwi.de/More/Mode%20Settings%20Editor.html) has been 
 * **TimeModeTimerStrikePenalty** (Default: `0.25`) - Percent of the time subtracted when you get a strike.
 * **TimeModeMinimumTimeLost** (Default: `15`) - Lowest amount of time that you can lose when you get a strike.
 * **TimeModeMinimumTimeGained** (Default: `20`) - Lowest amount of time you can gain when you solve a module.
-* **ComponentValues** (Default: `{}`) - The point value for each module specified by its module ID.
+* **ComponentValues** (Default: `{}`) - The base point value for each module specified by its module ID.
 ```json
 "ComponentValues": {
     "MemoryV2": 5.0,
