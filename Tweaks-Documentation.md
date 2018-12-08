@@ -45,6 +45,7 @@ It is important for Time mode that each module be given a point value based on t
 # Mode Settings
 The settings for all the modes are found in a file called "ModeSettings" in your "Modsettings" folder.
 An [editor](https://ktane.timwi.de/More/Mode%20Settings%20Editor.html) has been created so you can modify this file easily. It can also be found on the [Repository of Manual Pages](https://ktane.timwi.de), under the “More” tab. To make maintaining the ModeSettings file easier, the editor is split up into sections and allows you to sort the list of modules three ways: alphabetically, by score, or by release date.
+
 Initially the Mode Settings Editor will be populated with the default TP point values for all modules that have them. Modules that don’t have a point value set will be outlined in red. After the point value there may be a number in parenthesis. This is the point difference that module gives when compared to the default Twitch Plays value. If it is a “?” instead of a number, then there is no Twitch Plays value for that module. If you are confused, you can always hover over it for an explanation.
 
 The ModeSettings file contains the following settings:
