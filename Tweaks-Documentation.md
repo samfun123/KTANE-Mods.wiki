@@ -61,7 +61,7 @@ The ModeSettings file contains the following settings:
 * **TimeModeTimerStrikePenalty** (Default: `0.25`) - The factor the time is reduced by when getting a strike. For example, if this value is 0.25, then after a strike the timer will have 75% it's previous value.
 * **TimeModeMinimumTimeLost** (Default: `15`) - Lowest amount of time that you can lose when you get a strike.
 * **TimeModeMinimumTimeGained** (Default: `20`) - Lowest amount of time you can gain when you solve a module.
-* **ComponentValues** (Default: `{}`) - The base point value for each module specified by its module ID.
+* **ComponentValues** (Default: `{}`) - The base point value for each module specified by its module ID. Example:
 ```json
 "ComponentValues": {
     "MemoryV2": 5.0,
@@ -70,7 +70,7 @@ The ModeSettings file contains the following settings:
     "CheapCheckoutModule": 12.0
 }
 ```
-* **TotalModulesMultiplier** (Default: `{}`) - The bonus points awarded for solving a module specified by its module ID. This value is multiplied by the number of modules on the bomb. The point value for a module is the base points plus these bonus points. This feature is especially suitable for modules like Forget Me Not or Souvenir. Unfortunately, at this time, this field can’t be changed using the Mode Settings editor.
+* **TotalModulesMultiplier** (Default: `{}`) - The bonus points awarded for solving a module specified by its module ID. This value is multiplied by the number of modules on the bomb. The point value for a module is the base points plus these bonus points. This feature is especially suitable for modules like Forget Me Not or Souvenir. Unfortunately, at this time, this field can’t be changed using the Mode Settings editor. Example:
 ```json
 "TotalModulesMultiplier": {
     "MemoryV2": 0.5,
