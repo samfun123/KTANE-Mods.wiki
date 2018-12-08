@@ -1,6 +1,6 @@
 # Features
 * Picks the smallest case that fits the number of modules on the bomb.
-* Adds a new modes to solve bombs: Time Mode and Zen Mode. See the [Modes](#Modes) section below.
+* Adds new modes to solve bombs: Time mode and Zen mode. See the [Modes](#Modes) section below.
 * Adds two separate HUDs, one showing the bomb status and the other showing edgework.
 * Allows the player to hide table of contents entries in the mission binder. [(See example.)](https://i.imgur.com/pN0WfJw.gif)
 * Adds the ability to turn the Mods Only key on by default.
@@ -16,13 +16,13 @@
 # Settings
 The settings can be found in a file called "TweakSettings" in your "Modsettings" folder.
 * **FadeTime** (Default: `1`) - The number seconds should it take to fade in and out of scenes. If the is negative then the game default's will not be changed.
-* **InstantSkip** (Default: `true`) - If the gameplay loading screen be skipped as soon as possible.
-* **BetterCasePicker** (Default: `true`) - If the smallest case that fits should be picked instead of a random one.
+* **InstantSkip** (Default: `true`) - Skips the gameplay loading screen as soon as possible.
+* **BetterCasePicker** (Default: `true`) - Chooses the smallest case that fits instead of a random one.
 * **EnableModsOnlyKey** (Default: `false`) - Turns the Mods Only key to be on by default.
-* **FixFER** (Default: `false`) - Changes the URL that is queried by Foreign Exchange Rates since the old one is no longer operational. See the module’s [manual](https://ktane.timwi.de/HTML/Foreign%20Exchange%20Rates.html) for the new URL.
+* **FixFER** (Default: `false`) - Changes the URL that is queried by [Foreign Exchange Rates](https://steamcommunity.com/sharedfiles/filedetails/?id=743442301) since the old one is no longer operational. See the module’s [manual](https://ktane.timwi.de/HTML/Foreign%20Exchange%20Rates.html) for the new URL.
 * **BombHUD** (Default: `false`) - Adds a HUD in the top right corner showing information about the currently selected bomb.
 * **ShowEdgework** (Default: false) - Adds a HUD to the top of the screen showing the edgework for the currently selected bomb.
-* **HideTOC** (Default: `[]`) - Hides table of contents entries that match the specified patterns. [(See example.)](https://i.imgur.com/pN0WfJw.gif) Patterns can use an * to match any number of characters and a ? to match any single character. The pattern must match the whole entry and is case-insensitive. Patterns must be comma separated. Example:
+* **HideTOC** (Default: `[]`) - Hides table of contents entries that match the specified patterns. [(See example.)](https://i.imgur.com/pN0WfJw.gif) Patterns can use an `*` to match any number of characters and a `?` to match any single character. The pattern must match the whole entry and is case-insensitive. Patterns must be comma separated. Example:
 ```json
 "HideTOC": [
     "Probing",
@@ -30,28 +30,35 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
     "*Translated*"
 ]
 ```
-* **Mode** (Default: `"Normal"`) - Sets the mode for the next bomb. Acceptable values are "Normal", "Time" and "Zen". The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) mod allows you to change the current mode. See the [Modes](#Modes) section below.
+* **Mode** (Default: `"Normal"`) - Sets the mode for the next bomb. Acceptable values are "Normal", "Zen" and "Time". The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the current mode. See the [Modes](#Modes) section below.
 
-**NOTE:** If you enable BombHUD, ShowEdgework or use a Mode other than Normal you won't be able to set records on leaderboards or change your stats.
-
+**NOTE:** If you enable BombHUD, ShowEdgework, or use a Mode other than Normal you won't be able to set records on leaderboards or change your stats.
+
 # Modes
-* **Time Mode** is a different way to solve bombs that gives you time as you solve modules. When you solve a module it's point value is multiplied by the multiplier and then that number of seconds is added to your timer. As you solve modules your multiplier goes up with each solve, but if you get a strike your multiplier is reduced and you lose a percentage of your time.
-* **Zen Mode** is another way to solves bombs in which strikes never explode the bomb and the timer counts up instead. You can configure it so that if you get a strike the timer speeds up and/or it gives a time penalty. You can use this mode to practice or to race against someone else to see who can solve a bomb faster.
+To help you identify the mode you are playing with, the timer changes to a unique color. For Normal mode the color is red, for Zen mode it’s cyan, and for Time mode it’s orange. The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the mode and the initial time for Time mode. Because this changes the values in the settings files, they are used regardless of how a bomb is started.
+
+* ** Normal mode** is the mode that comes with the game. The timer counts down and you have a fixed number of strikes to solve a bomb.
+* **Zen mode** changes two things compared to normal mode. The first change is that the timer starts at 0:00 and count up. Despite this, the initial time for the bomb is still considered to be the same. The other change is that strikes cannot make the bomb explode. Strikes are still recorded and otherwise act the same as normal mode. You can configure how much strikes cause the timer to speed up and/or make it give a time penalty.
+* **Time mode** is a different way to solve bombs that adds time to the timer as you solve modules. When you solve a module, the number of seconds added is the product of the point value of the module and the current multiplier. As you solve modules your multiplier goes up, but if you get a strike your multiplier is reduced and you lose a percentage of your time. 
+It is important for Time mode that each module be given a point value based on the time it takes to solve the module. This way longer modules will add more time to the clock and shorter modules will add less time. Because new modules come out all the time,  you must do regular maintenance to keep the point values up to date. Modules that do not have a set point value will be treated as if they were set to 6 points.
 
 # Mode Settings
 The settings for all the modes are found in a file called "ModeSettings" in your "Modsettings" folder.
-An [editor](https://ktane.timwi.de/More/Mode%20Settings%20Editor.html) has been created so you can modify this file easily. It contains the following settings:
+An [editor](https://ktane.timwi.de/More/Mode%20Settings%20Editor.html) has been created so you can modify this file easily. It can also be found on the [Repository of Manual Pages](https://ktane.timwi.de), under the “More” tab. To make maintaining the ModeSettings file easier, the editor is split up into sections and allows you to sort the list of modules three ways: alphabetically, by score, or by release date.
+Initially the Mode Settings Editor will be populated with the default TP point values for all modules that have them. Modules that don’t have a point value set will be outlined in red. After the point value there may be a number in parenthesis. This is the point difference that module gives when compared to the default Twitch Plays value. If it is a “?” instead of a number, then there is no Twitch Plays value for that module. If you are confused, you can always hover over it for an explanation.
+
+The ModeSettings file contains the following settings:
 * **ZenModeTimePenalty** (Default: `0`) - The base amount of minutes to be penalized for getting a strike.
 * **ZenModeTimePenaltyIncrease** (Default: `0`) - The number of minutes to add to the penalty each time you get a strike after the first.
 * **ZenModeTimerSpeedUp** (Default: `0.25`) - The rate the timer speeds up when you get a strike. For example, if this value is 0.25 then the timer speeds up to 1.25x for the first strike, 1.5x for the second, etc.
 * **ZenModeTimerMaxSpeed** (Default: `2`) - The maximum rate the timer can be set to. For example, 2 is twice as fast as the normal timer.
-* **TimeModeStartingTime** (Default: `5`) - The number of minutes on the timer when you start a bomb.
+* **TimeModeStartingTime** (Default: `5`) - The number of minutes on the timer when you start a bomb. This can be set in the game by using [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) when Time mode is enabled.
 * **TimeModeStartingMultiplier** (Default: `9`) - The initial multiplier.
 * **TimeModeMaxMultiplier** (Default: `10`) - The highest the multiplier can go.
 * **TimeModeMinMultiplier** (Default: `1`) - The lowest the multiplier can go.
 * **TimeModeSolveBonus** (Default: `0.1`) - The amount added to the multiplier when you solve a module.
 * **TimeModeMultiplierStrikePenalty** (Default: `1.5`) - The amount subtracted from the multiplier when you get a strike.
-* **TimeModeTimerStrikePenalty** (Default: `0.25`) - Percent of the time subtracted when you get a strike.
+* **TimeModeTimerStrikePenalty** (Default: `0.25`) - The factor the time is reduced by when getting a strike. For example, if this value is 0.25, then after a strike the timer will have 75% it's previous value.
 * **TimeModeMinimumTimeLost** (Default: `15`) - Lowest amount of time that you can lose when you get a strike.
 * **TimeModeMinimumTimeGained** (Default: `20`) - Lowest amount of time you can gain when you solve a module.
 * **ComponentValues** (Default: `{}`) - The base point value for each module specified by its module ID.
@@ -63,7 +70,7 @@ An [editor](https://ktane.timwi.de/More/Mode%20Settings%20Editor.html) has been 
     "CheapCheckoutModule": 12.0
 }
 ```
-* **TotalModulesMultiplier** (Default: `{}`) - The bonus points awarded for solving a module. This value is multiplied by the number of modules on the bomb. This feature is especially suitable for modules like Forget Me Not or Souvenir.
+* **TotalModulesMultiplier** (Default: `{}`) - The bonus points awarded for solving a module specified by its module ID. This value is multiplied by the number of modules on the bomb. The point value for a module is the base points plus these bonus points. This feature is especially suitable for modules like Forget Me Not or Souvenir. Unfortunately, at this time, this field can’t be changed using the Mode Settings editor.
 ```json
 "TotalModulesMultiplier": {
     "MemoryV2": 0.5,
