@@ -7,7 +7,7 @@
 * Fixes the URL that the module Foreign Exchange Rates uses since the old one no longer works.
 * Adds the ability to instantly skip the gameplay loading screen.
 * Sets the fade time to be the same between scenes.
-* Adds logging for Probing.
+* Adds logging for Probing, Emoji Math and Switches.
 * Fixes Word Scramble so that the word "papers" is accepted.
 * Removes the maximum time limit in the freeplay briefcase.
 * Makes the minimum number of modules in the freeplay briefcase to 1.
