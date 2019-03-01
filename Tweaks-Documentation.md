@@ -1,7 +1,9 @@
 # Features
 * Picks the smallest case that fits the number of modules on the bomb.
+* Adds a customizable case generator which will create the best fitting case.
 * Adds three new ways to solve bombs: Time, Zen and Steady Mode. See the [Modes](#Modes) section below.
 * Adds two separate HUDs, one showing the bomb status and the other showing edgework.
+* Adds a mod settings editor app to Mod Selector.
 * Allows the player to hide table of contents entries in the mission binder. [(See example.)](https://i.imgur.com/pN0WfJw.gif)
 * Adds the ability to turn the Mods Only key on by default.
 * Fixes the URL that the module Foreign Exchange Rates uses since the old one no longer works.
@@ -31,15 +33,27 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
 ]
 ```
 * **Mode** (Default: `"Normal"`) - Sets the mode for the next bomb. Acceptable values are "Normal", "Zen", "Time" and "Steady". The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the current mode. See the [Modes](#Modes) section below.
+* **CaseGenerator** (Default: `true`) - Generates a case to best fit the number of modules on the bomb which can be one of the colors defined by `CaseColors`. Requires BetterCasePicker to be enabled.
+* **CaseColors** (Default: `[]`) - Colors which can be picked by the case generator. Supports: Common color names, HEX, RGB, HSV and random. Example: 
+```
+"CaseColors": [
+    "red",
+    "#FF0000”,
+“rgb(255, 0, 0)”,
+“hsv(0, 255, 255)’,
+“red-green-blue”,
+“random"
+]```
+`red`, `#FF0000`, `rgb(255, 0, 0)` and `hsv(0, 255, 255)` show four different formats but are all the same color. You can use a minus sign (-) to specify a range between colors. So `red-green-blue` would pick any color between red and green or between green and blue. `random` will be a random color every time.
 
 **NOTE:** If you enable BombHUD, ShowEdgework, or use a Mode other than Normal you won't be able to set records on leaderboards or change your stats.
-
+
 # Modes
 To help you identify the mode you are playing with, the timer changes to a unique color. For Normal mode the color is red, for Zen mode it’s cyan, for Time mode it’s orange, and for Steady mode it's green. The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the mode and the initial time for Time mode. Because this changes the values in the settings files, they are used regardless of how a bomb is started.
 
 * **Normal mode** is the mode that comes with the game. The timer counts down and you have a fixed number of strikes to solve a bomb.
 * **Zen mode** changes two things compared to normal mode. The first change is that the timer starts at 0:00 and count up. Despite this, the initial time for the bomb is still considered to be the same. The other change is that strikes cannot make the bomb explode. Strikes are still recorded and otherwise act the same as normal mode. You can configure how much strikes cause the timer to speed up and/or make it give a time penalty.
-* **Time mode** is a different way to solve bombs that adds time to the timer as you solve modules. When you solve a module, the number of seconds added is the product of the point value of the module and the current multiplier. As you solve modules your multiplier goes up, but if you get a strike your multiplier is reduced and you lose a percentage of your time. 
+* **Time mode** is a different way to solve bombs that adds time to the timer as you solve modules. When you solve a module, the number of seconds added is the product of the point value of the module and the current multiplier. As you solve modules your multiplier goes up, but if you get a strike your multiplier is reduced and you lose a percentage of your time.
 It is important for Time mode that each module be given a point value based on the time it takes to solve the module. This way longer modules will add more time to the clock and shorter modules will add less time. Because new modules come out all the time,  you must do regular maintenance to keep the point values up to date. Modules that do not have a set point value will be treated as if they were set to 6 points.
 * **Steady mode** is very similar to Normal mode but the timer doesn't speed up but instead a time penalty is given for getting a strike.
 
@@ -55,7 +69,7 @@ The ModeSettings file contains the following settings:
 * **ZenModeTimerSpeedUp** (Default: `0.25`) - The rate the timer speeds up when you get a strike. For example, if this value is 0.25 then the timer speeds up to 1.25x for the first strike, 1.5x for the second, etc.
 * **ZenModeTimerMaxSpeed** (Default: `2`) - The maximum rate the timer can be set to. For example, 2 is twice as fast as the normal timer.
 * **SteadyModeFixedPenalty** (Default: `2`) - The number of minutes subtracted from the time when you get a strike.
-* **SteadyModePercentPenalty** (Default: `0`) - The factor of the starting time the remaining time is reduced by. For example, if this value is 0.25 and you start a bomb with 10 minutes, then after a strike the timer will have 7 minutes and 30 seconds left.
+* **SteadyModePercentPenalty** (Default: `0`) - The factor of the starting time the remaining time is reduced by. For example, if this value is 0.25 and you get a strike with 10 minutes on the clock, then the timer will have 7 minutes and 30 seconds left.
 * **TimeModeStartingTime** (Default: `5`) - The number of minutes on the timer when you start a bomb. This can be set in the game by using [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) when Time mode is enabled.
 * **TimeModeStartingMultiplier** (Default: `9`) - The initial multiplier.
 * **TimeModeMaxMultiplier** (Default: `10`) - The highest the multiplier can go.
