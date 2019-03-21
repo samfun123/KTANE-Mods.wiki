@@ -39,10 +39,10 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
 "CaseColors": [
     "red",
     "#FF0000",
-	"rgb(255, 0, 0)",
-	"hsv(0, 255, 255)",
-	"red-green-blue",
-	"random"
+    "rgb(255, 0, 0)",
+    "hsv(0, 255, 255)",
+    "red-green-blue",
+    "random"
 ]
 ```
 `red`, `#FF0000`, `rgb(255, 0, 0)` and `hsv(0, 255, 255)` show four different formats but are all the same color. You can use a minus sign (-) to specify a range between colors. So `red-green-blue` would pick any color between red and green or between green and blue. `random` will be a random color every time.
