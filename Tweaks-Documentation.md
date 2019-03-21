@@ -35,15 +35,16 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
 * **Mode** (Default: `"Normal"`) - Sets the mode for the next bomb. Acceptable values are "Normal", "Zen", "Time" and "Steady". The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the current mode. See the [Modes](#Modes) section below.
 * **CaseGenerator** (Default: `true`) - Generates a case to best fit the number of modules on the bomb which can be one of the colors defined by `CaseColors`. Requires BetterCasePicker to be enabled.
 * **CaseColors** (Default: `[]`) - Colors which can be picked by the case generator. Supports: Common color names, HEX, RGB, HSV and random. Example: 
-```
+```json
 "CaseColors": [
     "red",
-    "#FF0000”,
-“rgb(255, 0, 0)”,
-“hsv(0, 255, 255)’,
-“red-green-blue”,
-“random"
-]```
+    "#FF0000",
+	"rgb(255, 0, 0)",
+	"hsv(0, 255, 255)",
+	"red-green-blue",
+	"random"
+]
+```
 `red`, `#FF0000`, `rgb(255, 0, 0)` and `hsv(0, 255, 255)` show four different formats but are all the same color. You can use a minus sign (-) to specify a range between colors. So `red-green-blue` would pick any color between red and green or between green and blue. `random` will be a random color every time.
 
 **NOTE:** If you enable BombHUD, ShowEdgework, or use a Mode other than Normal you won't be able to set records on leaderboards or change your stats.
