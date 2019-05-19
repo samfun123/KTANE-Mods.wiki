@@ -9,7 +9,7 @@
 * Fixes the URL that the module Foreign Exchange Rates uses since the old one no longer works.
 * Adds the ability to instantly skip the gameplay loading screen.
 * Sets the fade time to be the same between scenes.
-* Adds logging for Probing, Emoji Math and Switches.
+* Adds logging for Probing, Emoji Math, Switches and some of the vanilla modules.
 * Fixes Word Scramble so that the word "papers" is accepted.
 * Removes the maximum time limit in the freeplay briefcase.
 * Makes the minimum number of modules in the freeplay briefcase to 1.
@@ -19,6 +19,7 @@
 The settings can be found in a file called "TweakSettings" in your "Modsettings" folder.
 * **FadeTime** (Default: `1`) - The number seconds should it take to fade in and out of scenes. If the is negative then the game default's will not be changed.
 * **InstantSkip** (Default: `true`) - Skips the gameplay loading screen as soon as possible.
+* **SkipGameplayDelay** (Default: `false`) - Skips the delay at the beginning of a round when the lights are out.
 * **BetterCasePicker** (Default: `true`) - Chooses the smallest case that fits instead of a random one.
 * **EnableModsOnlyKey** (Default: `false`) - Turns the Mods Only key to be on by default.
 * **FixFER** (Default: `false`) - Changes the URL that is queried by [Foreign Exchange Rates](https://steamcommunity.com/sharedfiles/filedetails/?id=743442301) since the old one is no longer operational. See the module’s [manual](https://ktane.timwi.de/HTML/Foreign%20Exchange%20Rates.html) for the new URL.
@@ -33,6 +34,7 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
 ]
 ```
 * **Mode** (Default: `"Normal"`) - Sets the mode for the next bomb. Acceptable values are "Normal", "Zen", "Time" and "Steady". The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the current mode. See the [Modes](#Modes) section below.
+* **MissionSeed** (Default: `-1`) - Seeds the random numbers for the mission which should make the bomb generate consistently. Useful for trying to race to see who could complete a bomb first.
 * **CaseGenerator** (Default: `true`) - Generates a case to best fit the number of modules on the bomb which can be one of the colors defined by `CaseColors`. Requires BetterCasePicker to be enabled.
 * **CaseColors** (Default: `[]`) - Colors which can be picked by the case generator. Supports: Common color names, HEX, RGB, HSV and random. Example: 
 ```json
@@ -47,7 +49,7 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
 ```
 `red`, `#FF0000`, `rgb(255, 0, 0)` and `hsv(0, 255, 255)` show four different formats but are all the same color. You can use a minus sign (-) to specify a range between colors. So `red-green-blue` would pick any color between red and green or between green and blue. `random` will be a random color every time.
 
-**NOTE:** If you enable BombHUD, ShowEdgework, or use a Mode other than Normal you won't be able to set records on leaderboards or change your stats.
+**NOTE:** If you enable BombHUD, ShowEdgework, use a Mode other than Normal or a MissionSeed other than -1 you won't be able to set records on leaderboards or change your stats.
 
 # Modes
 To help you identify the mode you are playing with, the timer changes to a unique color. For Normal mode the color is red, for Zen mode it’s cyan, for Time mode it’s orange, and for Steady mode it's green. The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the mode and the initial time for Time mode. Because this changes the values in the settings files, they are used regardless of how a bomb is started.
