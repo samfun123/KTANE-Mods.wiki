@@ -34,7 +34,7 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
 ]
 ```
 * **Mode** (Default: `"Normal"`) - Sets the mode for the next bomb. Acceptable values are "Normal", "Zen", "Time" and "Steady". The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the current mode. See the [Modes](#Modes) section below.
-* **MissionSeed** (Default: `-1`) - Seeds the random numbers for the mission which should make the bomb generate consistently. Useful for trying to race to see who could complete a bomb first.
+* **MissionSeed** (Default: `-1`) - Seeds the random numbers for the mission which should make the bomb generate consistently. Useful for trying to race to see who could complete a bomb first. -1 means that the random numbers won't be seeded by Tweaks.
 * **CaseGenerator** (Default: `true`) - Generates a case to best fit the number of modules on the bomb which can be one of the colors defined by `CaseColors`. Requires BetterCasePicker to be enabled.
 * **CaseColors** (Default: `[]`) - Colors which can be picked by the case generator. Supports: Common color names, HEX, RGB, HSV and random. Example: 
 ```json
