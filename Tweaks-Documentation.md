@@ -17,15 +17,15 @@
 
 # Settings
 The settings can be found in a file called "TweakSettings" in your "Modsettings" folder.
-* **FadeTime** (Default: `1`) - The number seconds should it take to fade in and out of scenes. If the is negative then the game default's will not be changed.
-* **InstantSkip** (Default: `true`) - Skips the gameplay loading screen as soon as possible.
-* **SkipGameplayDelay** (Default: `false`) - Skips the delay at the beginning of a round when the lights are out.
-* **BetterCasePicker** (Default: `true`) - Chooses the smallest case that fits instead of a random one.
-* **EnableModsOnlyKey** (Default: `false`) - Turns the Mods Only key to be on by default.
-* **FixFER** (Default: `false`) - Changes the URL that is queried by [Foreign Exchange Rates](https://steamcommunity.com/sharedfiles/filedetails/?id=743442301) since the old one is no longer operational. See the module’s [manual](https://ktane.timwi.de/HTML/Foreign%20Exchange%20Rates.html) for the new URL.
-* **BombHUD** (Default: `false`) - Adds a HUD in the top right corner showing information about the currently selected bomb.
-* **ShowEdgework** (Default: false) - Adds a HUD to the top of the screen showing the edgework for the currently selected bomb.
-* **HideTOC** (Default: `[]`) - Hides table of contents entries that match the specified patterns. [(See example.)](https://i.imgur.com/pN0WfJw.gif) Patterns can use an `*` to match any number of characters and a `?` to match any single character. The pattern must match the whole entry and is case-insensitive. Patterns must be comma separated. Example:
+* <b id="settings-FadeTime">FadeTime</b> (Default: `1`) - The number seconds should it take to fade in and out of scenes. If the is negative then the game default's will not be changed.
+* <b id="settings-InstantSkip">InstantSkip</b> (Default: `true`) - Skips the gameplay loading screen as soon as possible.
+* <b id="settings-SkipGameplayDelay">SkipGameplayDelay</b> (Default: `false`) - Skips the delay at the beginning of a round when the lights are out.
+* <b id="settings-BetterCasePicker">BetterCasePicker</b> (Default: `true`) - Chooses the smallest case that fits instead of a random one.
+* <b id="settings-EnableModsOnlyKey">EnableModsOnlyKey</b> (Default: `false`) - Turns the Mods Only key to be on by default.
+* <b id="settings-FixFER">FixFER</b> (Default: `false`) - Changes the URL that is queried by [Foreign Exchange Rates](https://steamcommunity.com/sharedfiles/filedetails/?id=743442301) since the old one is no longer operational. See the module’s [manual](https://ktane.timwi.de/HTML/Foreign%20Exchange%20Rates.html) for the new URL.
+* <b id="settings-BombHUD">BombHUD</b> (Default: `false`) - Adds a HUD in the top right corner showing information about the currently selected bomb.
+* <b id="settings-ShowEdgework">ShowEdgework</b> (Default: false) - Adds a HUD to the top of the screen showing the edgework for the currently selected bomb.
+* <b id="settings-HideTOC">HideTOC</b> (Default: `[]`) - Hides table of contents entries that match the specified patterns. [(See example.)](https://i.imgur.com/pN0WfJw.gif) Patterns can use an `*` to match any number of characters and a `?` to match any single character. The pattern must match the whole entry and is case-insensitive. Patterns must be comma separated. Example:
 ```json
 "HideTOC": [
     "Probing",
@@ -33,10 +33,10 @@ The settings can be found in a file called "TweakSettings" in your "Modsettings"
     "*Translated*"
 ]
 ```
-* **Mode** (Default: `"Normal"`) - Sets the mode for the next bomb. Acceptable values are "Normal", "Zen", "Time" and "Steady". The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the current mode. See the [Modes](#Modes) section below.
-* **MissionSeed** (Default: `-1`) - Seeds the random numbers for the mission which should make the bomb generate consistently. Useful for trying to race to see who could complete a bomb first. -1 means that the random numbers won't be seeded by Tweaks.
-* **CaseGenerator** (Default: `true`) - Generates a case to best fit the number of modules on the bomb which can be one of the colors defined by `CaseColors`. Requires BetterCasePicker to be enabled.
-* **CaseColors** (Default: `[]`) - Colors which can be picked by the case generator. Supports: Common color names, HEX, RGB, HSV and random. Example: 
+* <b id="settings-Mode">Mode</b> (Default: `"Normal"`) - Sets the mode for the next bomb. Acceptable values are "Normal", "Zen", "Time" and "Steady". The [Bomb Creator](https://steamcommunity.com/sharedfiles/filedetails/?id=1224340893) allows you to change the current mode. See the [Modes](#Modes) section below.
+* <b id="settings-MissionSeed">MissionSeed</b> (Default: `-1`) - Seeds the random numbers for the mission which should make the bomb generate consistently. Useful for trying to race to see who could complete a bomb first. -1 means that the random numbers won't be seeded by Tweaks.
+* <b id="settings-CaseGenerator">CaseGenerator</b> (Default: `true`) - Generates a case to best fit the number of modules on the bomb which can be one of the colors defined by `CaseColors`. Requires BetterCasePicker to be enabled.
+* <b id="settings-CaseColors">CaseColors</b> (Default: `[]`) - Colors which can be picked by the case generator. Supports: Common color names, HEX, RGB, HSV and random. Example: 
 ```json
 "CaseColors": [
     "red",
