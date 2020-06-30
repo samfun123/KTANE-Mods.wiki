@@ -1,1 +1,1 @@
-The documentation for Tweaks has been moved here: https://samfun123.github.io/KTANE-Mods/tweaks.html.
+The documentation for Tweaks has been moved here: https://samfundev.github.io/KTANE-Mods/tweaks.html.
